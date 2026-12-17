@@ -1,220 +1,464 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nest & Next Seattle | Home & Life Transition Concierge</title>
-<meta name="description" content="Thoughtful home organization and life-transition support for Seattle-area families, from new beginnings to downsizing and the next chapter.">
-<style>
-:root{--ink:#29332f;--muted:#68736e;--cream:#f7f4ee;--warm:#ebe5d9;--sage:#64796c;--sage-dark:#4d6157;--white:#fff;--line:#ddd8ce;--accent:#b49b7a}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65}
-a{color:inherit}
-.container{width:min(1140px,92%);margin:auto}
-nav{position:sticky;top:0;z-index:10;padding:10px 0;background:rgba(247,244,238,.97);border-bottom:1px solid rgba(221,216,206,.75);backdrop-filter:blur(8px)}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:20px}
-.logo{display:block;flex:0 0 auto;line-height:0}
-.logo img{display:block;width:300px;max-width:100%;height:auto}
-.navlinks{display:flex;gap:25px;flex-wrap:wrap}
-.navlinks a{text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.06em;color:var(--muted)}
-.navlinks a:hover{color:var(--sage-dark)}
-.btn{display:inline-block;background:var(--sage-dark);color:white;padding:14px 23px;border-radius:6px;text-decoration:none;font-weight:bold}
-.btn:hover{background:var(--ink)}
-.btn.secondary{background:transparent;color:var(--sage-dark);border:1px solid var(--sage-dark);margin-left:9px}
-.hero{padding:92px 0 100px;background:linear-gradient(125deg,#f7f4ee 0%,#e9e5db 100%);overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:65px;align-items:center}
-.eyebrow{text-transform:uppercase;letter-spacing:2.2px;font-size:11px;font-weight:bold;color:var(--sage-dark);margin-bottom:16px}
-h1,h2,h3{font-family:Georgia,serif;line-height:1.15}
-h1{font-size:clamp(46px,6vw,76px);font-weight:500;margin:0}
-h2{font-size:clamp(36px,4.5vw,54px);font-weight:500;margin:0}
-.hero p{font-size:19px;color:var(--muted);max-width:690px;margin:25px 0 30px}
-.hero-note{background:white;padding:36px;border-radius:14px;box-shadow:0 20px 55px rgba(38,49,45,.10);position:relative}
-.hero-note:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #d8d0c2;border-radius:50%;right:-28px;top:-28px;z-index:-0}
-.hero-note>*{position:relative}
-.hero-note h3{font-size:27px;font-weight:500;margin:0 0 12px}
-.hero-note p{font-size:16px;margin:0}
-section{padding:88px 0}
-.lead{font-size:18px;color:var(--muted);max-width:780px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
-.card{background:white;border:1px solid var(--line);padding:30px;border-radius:12px;position:relative;overflow:hidden}
-.card h3{font-size:26px;font-weight:500;margin:8px 0 12px}
-.card p{color:var(--muted);margin:0}
-.card .tag{font-size:11px;letter-spacing:1.5px;font-weight:bold;color:var(--sage-dark)}
-.card-top{display:flex;align-items:center;gap:18px;margin-bottom:12px}
-.illustration{width:68px;height:68px;flex:0 0 68px;border-radius:20px;background:#f0eee7;display:grid;place-items:center}
-.illustration svg{width:48px;height:48px;stroke:var(--sage-dark);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.quote{background:var(--sage-dark);color:white;text-align:center}
-.quote h2{max-width:900px;margin:auto}
-.quote p{color:#e5ebe7;max-width:700px;margin:22px auto 0;font-size:18px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:40px}
-.step{border-top:2px solid var(--accent);padding-top:18px}
-.step .num{font-size:12px;font-weight:bold;color:var(--sage-dark)}
-.step h3{font-size:22px;font-weight:500;margin:8px 0}
-.step p{font-size:15px;color:var(--muted)}
-.forwho{background:#eeebe3}
-.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:start}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:13px 24px;margin-top:22px}
-.checks div:before{content:"✓";color:var(--sage-dark);font-weight:bold;margin-right:10px}
-.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
-.price{background:white;border:1px solid var(--line);border-radius:10px;padding:28px}
-.price.featured{border:2px solid var(--sage);box-shadow:0 10px 30px rgba(38,49,45,.07)}
-.price h3{font-size:23px;font-weight:500;margin:0 0 10px}
-.amount{font-size:25px;font-weight:bold;margin:16px 0}
-.price ul{padding-left:19px;color:var(--muted)}
-.fineprint{font-size:13px;color:var(--muted);margin-top:18px}
-.about{background:#e9eee8}
-.about-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:55px;align-items:center}
-.bio-photo{display:block;width:100%;max-width:230px;aspect-ratio:4/5;object-fit:cover;object-position:center 28%;border-radius:14px;box-shadow:16px 16px 0 #d2dbd0}
-.bio-copy p{color:#536159;font-size:16px;line-height:1.85}
-.bio-copy h2{margin-bottom:18px}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
-.contact-card{background:white;padding:30px;border:1px solid var(--line);border-radius:12px}
-.contact-card p{margin:9px 0}
-.contact-card a{color:var(--sage-dark);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
-.contact-card a:hover{text-decoration:underline}
-footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:850px){.logo img{width:260px}.hero-grid,.who-grid,.contact,.about-grid{grid-template-columns:1fr}.hero{padding:70px 0 78px}.hero-note{max-width:620px}.pricing{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.about-grid{gap:35px}.bio-photo{max-width:210px}}
-@media(max-width:560px){.logo img{width:230px}.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:15px}.navlinks a{font-size:11px}.hero{padding:55px 0 65px}section{padding:65px 0}.cards,.steps,.checks{grid-template-columns:1fr}.btn.secondary{margin:10px 0 0}.card{padding:23px}.hero-note{padding:26px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nest & Next Seattle offers personalized home organization, decluttering, downsizing, moving coordination, and home-transition support in the Seattle area.">
+  <title>Nest & Next Seattle | Home Organization & Transition Support</title>
+  <style>
+    :root {
+      --ink: #29352f;
+      --muted: #64716a;
+      --sage: #748b78;
+      --sage-dark: #526b58;
+      --cream: #f7f5ef;
+      --sand: #e9e3d7;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .sans { font-family: Arial, Helvetica, sans-serif; }
+
+    .topbar {
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: var(--white);
+    }
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--sage-dark); }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a {
+      font: 600 .8rem Arial, sans-serif;
+      text-decoration: none;
+      color: var(--muted);
+      letter-spacing: .03em;
+    }
+    nav a:hover { color: var(--sage-dark); }
+
+    .hero {
+      background: var(--cream);
+      padding: 72px 6%;
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .eyebrow {
+      color: var(--sage-dark);
+      font: 700 .75rem Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 650px;
+      margin: 14px 0 20px;
+      font-size: clamp(2.5rem, 5vw, 4.4rem);
+      line-height: 1.06;
+      font-weight: 500;
+      letter-spacing: -.035em;
+    }
+    .hero p {
+      max-width: 560px;
+      color: var(--muted);
+      font: 1.08rem/1.8 Arial, sans-serif;
+    }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
+    .button {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 4px;
+      background: var(--sage-dark);
+      color: var(--white);
+      text-decoration: none;
+      font: 700 .9rem Arial, sans-serif;
+    }
+    .button.secondary {
+      background: transparent;
+      color: var(--sage-dark);
+      border: 1px solid var(--sage-dark);
+    }
+    .portrait-wrap { position: relative; max-width: 440px; justify-self: center; }
+    .portrait-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 18px -18px -18px 18px;
+      border: 1px solid #c7cbbd;
+      border-radius: 8px;
+    }
+    .portrait {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 28%;
+      border-radius: 8px;
+      box-shadow: 0 18px 45px rgba(39, 52, 44, .12);
+    }
+
+    section { padding: 76px 6%; }
+    .section-inner { max-width: 1080px; margin: auto; }
+    .section-heading { max-width: 690px; margin: 0 auto 38px; text-align: center; }
+    h2 {
+      margin: 8px 0 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    .section-heading p { color: var(--muted); font: 1rem/1.7 Arial, sans-serif; }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .service {
+      padding: 28px;
+      background: var(--cream);
+      border-radius: 7px;
+    }
+    .service .number {
+      color: var(--sage-dark);
+      font: 700 .75rem Arial, sans-serif;
+      letter-spacing: .12em;
+    }
+    .service h3 { margin: 12px 0 8px; font-size: 1.35rem; font-weight: 500; }
+    .service p { margin: 0; color: var(--muted); font: .94rem/1.7 Arial, sans-serif; }
+
+    /* Project-based pricing */
+    .pricing { background: #eef0e9; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .pricing-card {
+      padding: 32px 26px;
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid var(--sand);
+    }
+    .pricing-card.featured { border: 1px solid var(--sage); }
+    .pricing-card h3 {
+      margin: 12px 0;
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .pricing-card .price {
+      font-size: clamp(1.55rem, 2.5vw, 2rem);
+      color: var(--sage-dark);
+      margin: 18px 0;
+      line-height: 1.2;
+    }
+    .pricing-card p { color: var(--muted); font: .94rem/1.8 Arial, sans-serif; }
+    .pricing-note {
+      padding-top: 15px;
+      border-top: 1px solid var(--sand);
+      color: var(--sage-dark) !important;
+      font-weight: 600 !important;
+    }
+    .pricing-disclaimer {
+      max-width: 850px;
+      margin: 25px auto 0;
+      text-align: center;
+      color: var(--muted);
+      font: .85rem/1.7 Arial, sans-serif;
+    }
+
+    .about { background: #eef0e9; }
+    .bio-layout {
+      max-width: 980px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .bio-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 30%;
+      border-radius: 8px;
+      box-shadow: 0 14px 36px rgba(39, 52, 44, .12);
+    }
+    .bio-text p { color: #536159; font: 1rem/1.85 Arial, sans-serif; }
+    .bio-text h2 { text-align: left; }
+
+    /* Client testimonial */
+    .testimonial { background: var(--cream); }
+    .testimonial-card {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 42px);
+      background: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(39, 52, 44, .06);
+    }
+    .testimonial-intro {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .testimonial-copy { flex: 1; min-width: 0; }
+    .testimonial-copy h3 {
+      margin: 0 0 18px;
+      color: var(--ink);
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      font-style: italic;
+      font-weight: 500;
+    }
+    .testimonial-copy p { color: var(--muted); font: 1rem/1.8 Arial, sans-serif; }
+    .testimonial-photo-inset {
+      width: 150px;
+      height: 175px;
+      flex: 0 0 150px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 9px;
+      box-shadow: 0 8px 22px rgba(39, 52, 44, .12);
+    }
+    .quote-mark { color: var(--sage); font-size: 3.8rem; line-height: .8; }
+    .testimonial-author {
+      display: flex;
+      flex-direction: column;
+      margin-top: 24px;
+      color: var(--ink);
+      font-size: 1.2rem;
+    }
+    .testimonial-author span { font-style: italic; font-size: 1rem; }
+    @media (max-width: 600px) {
+      .testimonial-intro { flex-direction: column-reverse; gap: 16px; }
+      .testimonial-photo-inset { width: 112px; height: 130px; flex-basis: auto; }
+    }
+
+    .contact { text-align: center; }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin-top: 24px;
+      font: 600 .95rem Arial, sans-serif;
+    }
+    .contact-links a { color: var(--sage-dark); text-decoration: none; }
+    footer {
+      padding: 24px 6%;
+      background: var(--ink);
+      color: #e9eee9;
+      text-align: center;
+      font: .8rem Arial, sans-serif;
+    }
+
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      nav { gap: 12px 16px; }
+      .hero { padding: 52px 7%; }
+      .hero-inner { grid-template-columns: 1fr; gap: 38px; }
+      .portrait-wrap { width: min(82%, 390px); }
+      section { padding: 58px 7%; }
+      .services, .pricing-grid { grid-template-columns: 1fr; }
+      .bio-layout { grid-template-columns: 1fr; gap: 26px; }
+      .bio-photo { max-width: 300px; margin: auto; display: block; }
+      .bio-text h2 { text-align: center; }
+    }
+  </style>
 </head>
 <body>
-<nav>
-  <div class="container nav">
-    <a class="logo" href="#home" aria-label="Nest & Next Seattle home"><img src="nest-next-logo.png" alt="Nest & Next — Home & Life Transition Concierge"></a>
-    <div class="navlinks">
-      <a href="#services">SERVICES</a><a href="#approach">APPROACH</a><a href="#who">WHO WE HELP</a><a href="#fees">FEES</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
-    </div>
-  </div>
-</nav>
+  <header class="topbar">
+    <a class="brand" href="#home">NEST <span>&amp;</span> NEXT</a>
+    <nav aria-label="Main navigation">
+      <a href="#services">SERVICES</a>
+      <a href="#pricing">PRICING</a>
+      <a href="#about">ABOUT</a>
+      <a href="#testimonial">TESTIMONIALS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
 
-<header class="hero" id="home">
-<div class="container hero-grid">
-  <div>
-    <div class="eyebrow">Seattle Area • Home & Life Transition Concierge</div>
-    <h1>Your life changed. Your home should change with it.</h1>
-    <p>Nest & Next helps families navigate life's transitions by figuring out what is no longer working, creating practical household systems, and coordinating the changes that make home life feel manageable again.</p>
-    <a class="btn" href="#contact">Start a Conversation</a>
-    <a class="btn secondary" href="#services">Explore Services</a>
-  </div>
-  <div class="hero-note">
-    <div class="eyebrow">More Than Organizing</div>
-    <h3>A fresh set of eyes for the way your household actually works.</h3>
-    <p>Sometimes the problem isn't clutter. It's that your family, routines, belongings and space have changed—and your home hasn't caught up yet.</p>
-  </div>
-</div>
-</header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Thoughtful support for life's next chapter</div>
+          <h1>Moving forward, with a little more ease.</h1>
+          <p>Nest &amp; Next Seattle offers personalized home organization, decluttering, downsizing, moving coordination, and hands-on support for life's next chapter.</p>
+          <div class="actions">
+            <a class="button" href="mailto:nestandnext.seattle@gmail.com?subject=Let's%20talk%20about%20moving%20support">Let's Talk</a>
+            <a class="button secondary" href="#services">Explore Services</a>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <img class="portrait" src="headshot-professional.png" alt="Nest &amp; Next Seattle founder">
+        </div>
+      </div>
+    </section>
 
-<section id="services">
-<div class="container">
-  <div class="eyebrow">Life's Transitions</div>
-  <h2>Whatever the next chapter looks like.</h2>
-  <p class="lead">Your needs change over time. I help you redesign the home around the life you're living now—not the life you had five years ago.</p>
-  <div class="cards">
-    <article class="card">
-      <div class="card-top"><div class="illustration"><svg viewBox="0 0 64 64"><path d="M10 29 32 11l22 18v25H10z"/><path d="M25 54V37h14v17M18 32h28M20 22l12-10 12 10"/></svg></div><div class="tag">NEW BEGINNINGS</div></div>
-      <h3>Starting a Family</h3><p>Prepare the home for a baby, establish new household systems, create practical storage and make the transition into parenthood less chaotic.</p>
-    </article>
-    <article class="card">
-      <div class="card-top"><div class="illustration"><svg viewBox="0 0 64 64"><circle cx="22" cy="20" r="7"/><circle cx="43" cy="23" r="6"/><path d="M8 51c1-12 7-18 14-18s13 6 14 18M34 39c3-5 7-7 11-7 7 0 11 6 12 16"/></svg></div><div class="tag">EVOLVING FAMILY</div></div>
-      <h3>Growing &amp; Changing</h3><p>Kids grow, schedules multiply and rooms change purpose. Create systems for school, sports, belongings, routines and family life.</p>
-    </article>
-    <article class="card">
-      <div class="card-top"><div class="illustration"><svg viewBox="0 0 64 64"><path d="M13 17h38v34H13zM20 17v-6h24v6M22 28h20M22 36h14M22 44h18"/><path d="m43 39 5 5 8-10"/></svg></div><div class="tag">MAJOR CHANGE</div></div>
-      <h3>A New Reality</h3><p>Moving, combining households, separation, career changes, caregiving or a major lifestyle shift can require a complete reset.</p>
-    </article>
-    <article class="card">
-      <div class="card-top"><div class="illustration"><svg viewBox="0 0 64 64"><path d="M12 27 32 11l20 16v26H12z"/><path d="M23 53V36h18v17M20 28h24"/><path d="M8 15 14 9M50 9l6 6"/></svg></div><div class="tag">NEXT CHAPTER</div></div>
-      <h3>Downsizing &amp; Simplifying</h3><p>When the home becomes too much to manage, create a thoughtful plan for belongings, space, vendors, moving and the transition ahead.</p>
-    </article>
-  </div>
-</div>
-</section>
+    <section id="services">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="eyebrow">How we can help</div>
+          <h2>A smoother transition, from start to finish.</h2>
+          <p>Whether you're planning a move or helping a loved one make a change, you don't have to manage every detail alone.</p>
+        </div>
+        <div class="services">
+          <article class="service">
+            <div class="number">01 / HOME ORGANIZATION</div>
+            <h3>Whole-home organization</h3>
+            <p>Organize closets, kitchens, garages, bedrooms, and everyday living spaces to make your home feel calmer and work better for you.</p>
+          </article>
+          <article class="service">
+            <div class="number">02 / DECLUTTERING</div>
+            <h3>Decluttering &amp; home resets</h3>
+            <p>Create manageable plans for sorting belongings, reducing clutter, and establishing simple systems that are easier to maintain.</p>
+          </article>
+          <article class="service">
+            <div class="number">03 / DOWNSIZING</div>
+            <h3>Thoughtful downsizing</h3>
+            <p>Work through belongings at a comfortable pace and decide what to keep, share with family, donate, or let go.</p>
+          </article>
+          <article class="service">
+            <div class="number">04 / MOVING</div>
+            <h3>Move planning &amp; coordination</h3>
+            <p>Organize timelines, moving details, vendors, and to-do lists so the process feels more manageable from beginning to end.</p>
+          </article>
+          <article class="service">
+            <div class="number">05 / SETTLING IN</div>
+            <h3>Unpacking &amp; settling in</h3>
+            <p>Unpack, arrange furniture and belongings, and set up practical systems that help a new space feel like home.</p>
+          </article>
+          <article class="service">
+            <div class="number">06 / FAMILY SUPPORT</div>
+            <h3>Home-transition support</h3>
+            <p>Provide hands-on project help for families coordinating a parent's move, preparing a home for sale, or navigating a major life change.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section class="quote">
-<div class="container">
-  <h2>“I don't know where to start” is exactly where I come in.</h2>
-  <p>We start with the whole picture, identify what's creating friction, and turn an overwhelming situation into a practical plan.</p>
-</div>
-</section>
+    <section class="pricing" id="pricing">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="eyebrow">Investment</div>
+          <h2>Thoughtful solutions, tailored to your home.</h2>
+          <p>Every home and family is different. Services are thoughtfully customized to your space, priorities, and goals.</p>
+        </div>
 
-<section id="approach">
-<div class="container">
-  <div class="eyebrow">The Approach</div>
-  <h2>Think of me as your household transition partner.</h2>
-  <p class="lead">I don't simply tell you where to put things. I look at the people, space, routines, belongings and moving pieces—and build a system that fits your family.</p>
-  <div class="steps">
-    <div class="step"><div class="num">01</div><h3>Understand</h3><p>We talk through what's changing and what currently isn't working.</p></div>
-    <div class="step"><div class="num">02</div><h3>Diagnose</h3><p>We identify the sources of clutter, friction, inefficiency and overwhelm.</p></div>
-    <div class="step"><div class="num">03</div><h3>Design</h3><p>We create practical systems for space, belongings, routines and household management.</p></div>
-    <div class="step"><div class="num">04</div><h3>Coordinate</h3><p>When needed, I help bring in organizers, movers, cleaners, contractors and other specialists.</p></div>
-  </div>
-</div>
-</section>
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div class="eyebrow">Start with a conversation</div>
+            <h3>Home &amp; Life Consultation</h3>
+            <div class="price">$125</div>
+            <p>A dedicated 60–90 minute consultation to understand your needs, explore your goals, and create a personalized plan for moving forward.</p>
+            <p class="pricing-note">Your consultation fee is fully credited toward your first project when you decide to move forward.</p>
+          </article>
 
-<section class="forwho" id="who">
-<div class="container who-grid">
-  <div>
-    <div class="eyebrow">Who This Is For</div>
-    <h2>For people whose home no longer matches their life.</h2>
-    <p class="lead">You don't have to be moving. You don't have to be naturally organized. And your home doesn't have to be a disaster.</p>
-  </div>
-  <div class="checks">
-    <div>Busy families</div><div>New parents</div><div>Growing families</div><div>Working parents</div>
-    <div>People preparing to move</div><div>Families combining households</div><div>Adult children helping parents</div><div>People ready for a simpler home</div>
-  </div>
-</div>
-</section>
+          <article class="pricing-card featured">
+            <div class="eyebrow">Personalized support</div>
+            <h3>Personalized Home Projects</h3>
+            <div class="price">Starting at $325</div>
+            <p>Customized support for closets, pantries, bedrooms, garages, and everyday living spaces.</p>
+            <p>Each project is thoughtfully scoped around your space, priorities, and desired outcome.</p>
+          </article>
 
-<section id="fees">
-<div class="container">
-  <div class="eyebrow">Services &amp; Fees</div>
-  <h2>Start small. Build from there.</h2>
-  <p class="lead">Every situation is different. We begin with an assessment and create the level of support that makes sense for your transition.</p>
-  <div class="pricing">
-    <div class="price"><h3>Home &amp; Life Assessment</h3><div class="amount">$395</div><ul><li>90–120 minute home consultation</li><li>Identify household pain points</li><li>Prioritized recommendations</li><li>Practical next-step plan</li></ul></div>
-    <div class="price featured"><h3>Transition Project</h3><div class="amount">$1,500–$5,000+</div><ul><li>Customized household systems</li><li>Decluttering and organization strategy</li><li>Implementation support</li><li>Vendor coordination as needed</li></ul></div>
-    <div class="price"><h3>Full-Service Transition</h3><div class="amount">$5,000+</div><ul><li>End-to-end project management</li><li>Complex moves or downsizing</li><li>Multiple vendor coordination</li><li>Ongoing family support</li></ul></div>
-  </div>
-  <p class="fineprint">Pricing is introductory and varies with scope and complexity. Third-party vendor costs are separate.</p>
-</div>
-</section>
+          <article class="pricing-card">
+            <div class="eyebrow">Bigger life changes</div>
+            <h3>Home &amp; Life Transitions</h3>
+            <div class="price">Custom investment</div>
+            <p>Thoughtful support for downsizing, moving, unpacking, and more involved household transitions.</p>
+            <p>Each engagement is tailored to the level of coordination and support needed.</p>
+          </article>
+        </div>
 
-<section class="about" id="about">
-<div class="container about-grid">
-  <img class="bio-photo" src="headshot-professional.png" alt="Sophia, founder of Nest & Next Seattle">
-  <div class="bio-copy">
-    <div class="eyebrow">Meet the Founder</div>
-    <h2>Every next chapter deserves a thoughtful beginning.</h2>
-    <p>Hi, I'm Sophia, founder of Nest &amp; Next Seattle. I started Nest &amp; Next with a simple belief: life's transitions should feel less overwhelming and more manageable.</p>
-    <p>Whether you're looking to organize your home, helping a parent downsize, preparing a home for sale, or navigating a move to a smaller space, I understand that there's much more involved than simply packing boxes.</p>
-    <p>My approach is personal, organized, and hands-on. I help bring structure to the process by organizing spaces, coordinating moving logistics, managing projects, and making sure the little details don't become big headaches.</p>
-    <p>Most importantly, I want every client and family to feel supported, respected, and confident throughout the process. Because every next chapter deserves a thoughtful beginning.</p>
-    <p><strong>Serving Seattle and surrounding communities.</strong></p>
-  </div>
-</div>
-</section>
+        <p class="pricing-disclaimer">All projects are quoted individually following consultation. Pricing reflects the scope and complexity of each project. Supplies, disposal fees, and third-party services are additional.</p>
+      </div>
+    </section>
 
-<section id="contact">
-<div class="container contact">
-  <div>
-    <div class="eyebrow">Let's Talk</div>
-    <h2>Tell me what's changing.</h2>
-    <p class="lead">Whether you're preparing for a new baby, trying to get your family systems under control, moving, helping a parent downsize, or simply ready for a reset, start with a conversation.</p>
-    <p><strong>Serving Seattle and surrounding communities.</strong></p>
-  </div>
-  <div class="contact-card">
-    <div class="eyebrow">Get in Touch</div>
-    <p><strong>Email:</strong> <a href="mailto:nestandnext.seattle@gmail.com">nestandnext.seattle@gmail.com</a></p>
-    <p><strong>Phone:</strong> <a href="tel:8024896503">802-489-6503</a></p>
-    <p><strong>Instagram:</strong> <a href="https://www.instagram.com/nestandnext.seattle/" target="_blank" rel="noopener">@nestandnext.seattle</a></p>
-    <p style="margin-top:22px"><a class="btn" href="mailto:nestandnext.seattle@gmail.com?subject=Let's%20talk%20about%20Nest%20%26%20Next">Email Sophia</a></p>
-  </div>
-</div>
-</section>
+    <section class="about" id="about">
+      <div class="bio-layout">
+        <img class="bio-photo" src="headshot-professional.png" alt="Nest &amp; Next Seattle founder in a welcoming home setting">
+        <div class="bio-text">
+          <div class="eyebrow">Meet the founder</div>
+          <h2>Every next chapter deserves a thoughtful beginning.</h2>
+          <p>Hi, I'm the founder of Nest &amp; Next Seattle! I started Nest &amp; Next with a simple belief: life's transitions should feel less overwhelming and more manageable.</p>
+          <p>Whether you're looking to organize your home, helping a parent downsize, preparing a home for sale, or navigating a move to a smaller space, I understand that there's much more involved than simply packing boxes.</p>
+          <p>My approach is personal, organized, and hands-on. I help bring structure to the process by organizing spaces, coordinating moving logistics, managing projects, and making sure the little details don't become big headaches.</p>
+          <p>Most importantly, I want every client and family to feel supported, respected, and confident throughout the process. Because every next chapter deserves a thoughtful beginning.</p>
+          <p><strong>Serving Seattle and surrounding communities.</strong></p>
+        </div>
+      </div>
+    </section>
 
-<footer><div class="container footer-inner"><span>© <span id="year"></span> Nest &amp; Next Seattle</span><span>Thoughtful support for life's next chapter · Seattle, Washington</span></div></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+    <section class="testimonial" id="testimonial">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="eyebrow">Kind words from a client</div>
+          <h2>Making a difference, one home at a time.</h2>
+        </div>
+
+        <article class="testimonial-card">
+          <div class="testimonial-intro">
+            <div class="testimonial-copy">
+              <div class="quote-mark">“</div>
+              <h3>She created a system that actually works for our busy family.</h3>
+            </div>
+            <img class="testimonial-photo-inset"
+                 src="assets/nikki-huang-family.jpg"
+                 alt="Nikki Huang with her family">
+          </div>
+          <div class="testimonial-copy">
+            <p>With three active kids, our garage had become a dumping ground for sports equipment, bikes, and just about everything else! Sophia took the time to understand our family’s habits and routines, asking thoughtful questions we hadn’t even considered. Within hours, she transformed our chaotic garage into an organized, functional space where everything has a home.</p>
+            <p>What I appreciate most is that she didn't just organize our belongings. She created a system that actually works for our busy family. I can’t recommend Nest &amp; Next Seattle enough and can’t wait to have her tackle other spaces in our home!</p>
+            <div class="testimonial-author">
+              <strong>— Nikki Huang</strong>
+              <span>Mom of Three</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-inner">
+        <div class="eyebrow">Start with a conversation</div>
+        <h2>Let's make the next step feel easier.</h2>
+        <p class="sans" style="color:var(--muted)">Reach out to talk about what you need and how Nest &amp; Next can help.</p>
+        <div class="contact-links">
+          <a href="tel:8024896503">802-489-6503</a>
+          <a href="mailto:nestandnext.seattle@gmail.com">nestandnext.seattle@gmail.com</a>
+          <a href="https://www.instagram.com/nestandnext.seattle/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Nest &amp; Next Seattle · Thoughtful help for life's next chapter</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
